@@ -10,20 +10,17 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = BoysMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientRenderEvents {
     @SubscribeEvent
-    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(HomelanderCapeModel.LAYER_LOCATION, HomelanderCapeModel::createLayer);
-        event.registerLayerDefinition(HomelanderHairModel.LAYER_LOCATION, HomelanderHairModel::createLayer);
-    }
-
-    @SubscribeEvent
     public static void addPlayerLayers(EntityRenderersEvent.AddLayers event) {
         for (String skin : event.getSkins()) {
             PlayerRenderer renderer = event.getSkin(skin);
-            if (renderer == null) continue;
-            renderer.addLayer(new HomelanderCapeLayer(
-                    renderer, event.getEntityModels().bakeLayer(HomelanderCapeModel.LAYER_LOCATION)));
-            renderer.addLayer(new HomelanderHeadLayer(
-                    renderer, event.getEntityModels().bakeLayer(HomelanderHairModel.LAYER_LOCATION)));
+            if (renderer == null) {
+                continue;
+            }
+
+            // The skin layer is intentionally added after the vanilla armor layer:
+            // a complete costume becomes one coherent player skin instead of four mismatched pieces.
+            renderer.addLayer(new HomelanderSkinLayer(renderer));
+            renderer.addLayer(new HomelanderCapeLayer(renderer));
         }
     }
 
