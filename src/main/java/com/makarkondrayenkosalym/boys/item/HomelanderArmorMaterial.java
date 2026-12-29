@@ -1,10 +1,10 @@
 package com.makarkondrayenkosalym.boys.item;
 
 import com.makarkondrayenkosalym.boys.BoysMod;
+import com.makarkondrayenkosalym.boys.registry.ModSounds;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Items;
@@ -45,7 +45,7 @@ public enum HomelanderArmorMaterial implements ArmorMaterial {
 
     @Override
     public SoundEvent getEquipSound() {
-        return SoundEvents.ARMOR_EQUIP_NETHERITE;
+        return ModSounds.SUIT_PIECE_EQUIP.get();
     }
 
     @Override
