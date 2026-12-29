@@ -1,0 +1,14 @@
+{
+  "suit_piece_equip": {
+    "subtitle": "subtitles.boys.suit_piece_equip",
+    "sounds": [
+      { "name": "boys:suit_equip", "volume": 0.9, "pitch": 1.12 }
+    ]
+  },
+  "suit_full_reveal": {
+    "subtitle": "subtitles.boys.suit_full_reveal",
+    "sounds": [
+      { "name": "boys:suit_equip", "volume": 1.0, "pitch": 0.78 }
+    ]
+  }
+}
