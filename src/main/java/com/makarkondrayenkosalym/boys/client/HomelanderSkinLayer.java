@@ -16,7 +16,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 
 public final class HomelanderSkinLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private static final ResourceLocation SKIN =
-            new ResourceLocation("boys", "textures/entity/homelander_skin.png");
+            new ResourceLocation("boys", "textures/entity/homelander_overlay_skin.png");
 
     private final PlayerModel<AbstractClientPlayer> skinModel;
 
@@ -25,8 +25,22 @@ public final class HomelanderSkinLayer extends RenderLayer<AbstractClientPlayer,
             ModelPart classicPlayerRoot
     ) {
         super(parent);
-        // Keep the Homelander silhouette consistent for both Steve and Alex player renderers.
         this.skinModel = new PlayerModel<>(classicPlayerRoot, false);
+
+        // These are the skin's outer-shell parts. Their slight enlargement lets them cover the
+        // vanilla armor geometry while retaining the proportions of a normal Minecraft player.
+        enlarge(skinModel.hat, 1.28F);
+        enlarge(skinModel.jacket, 1.12F);
+        enlarge(skinModel.leftSleeve, 1.12F);
+        enlarge(skinModel.rightSleeve, 1.12F);
+        enlarge(skinModel.leftPants, 1.12F);
+        enlarge(skinModel.rightPants, 1.12F);
+    }
+
+    private static void enlarge(ModelPart part, float scale) {
+        part.xScale = scale;
+        part.yScale = scale;
+        part.zScale = scale;
     }
 
     private static boolean wearsFullSet(AbstractClientPlayer player) {
@@ -48,8 +62,6 @@ public final class HomelanderSkinLayer extends RenderLayer<AbstractClientPlayer,
         skinModel.setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
         poseStack.pushPose();
-        // Slightly inflate the custom skin shell to cover the vanilla armor without z-fighting.
-        poseStack.scale(1.012F, 1.012F, 1.012F);
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(SKIN));
         skinModel.renderToBuffer(
                 poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY,
