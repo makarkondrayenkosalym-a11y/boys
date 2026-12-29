@@ -3,5 +3,7 @@
   "item.boys.homelander_chestplate": "Костюм Хоумлендера",
   "item.boys.homelander_leggings": "Штаны Хоумлендера",
   "item.boys.homelander_boots": "Сапоги Хоумлендера",
-  "itemGroup.boys.the_boys": "Пацаны | Суперлюди"
+  "itemGroup.boys.the_boys": "Пацаны",
+  "subtitles.boys.suit_piece_equip": "Костюм фиксируется с энергетическим импульсом",
+  "subtitles.boys.suit_full_reveal": "Костюм Хоумлендера активируется"
 }
