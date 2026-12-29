@@ -1,5 +1,6 @@
 package com.makarkondrayenkosalym.boys;
 
+import com.makarkondrayenkosalym.boys.registry.ModCreativeTabs;
 import com.makarkondrayenkosalym.boys.registry.ModItems;
 import com.makarkondrayenkosalym.boys.registry.ModSounds;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -12,7 +13,8 @@ public final class BoysMod {
 
     public BoysMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-        ModItems.ITEMS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTabs.TABS.register(modEventBus);
     }
 }
