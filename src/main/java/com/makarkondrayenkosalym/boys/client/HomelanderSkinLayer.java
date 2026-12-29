@@ -4,6 +4,7 @@ import com.makarkondrayenkosalym.boys.registry.ModItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -17,8 +18,15 @@ public final class HomelanderSkinLayer extends RenderLayer<AbstractClientPlayer,
     private static final ResourceLocation SKIN =
             new ResourceLocation("boys", "textures/entity/homelander_skin.png");
 
-    public HomelanderSkinLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
+    private final PlayerModel<AbstractClientPlayer> skinModel;
+
+    public HomelanderSkinLayer(
+            RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent,
+            ModelPart classicPlayerRoot
+    ) {
         super(parent);
+        // Keep the Homelander silhouette consistent for both Steve and Alex player renderers.
+        this.skinModel = new PlayerModel<>(classicPlayerRoot, false);
     }
 
     private static boolean wearsFullSet(AbstractClientPlayer player) {
@@ -36,17 +44,17 @@ public final class HomelanderSkinLayer extends RenderLayer<AbstractClientPlayer,
             return;
         }
 
-        poseStack.pushPose();
+        skinModel.prepareMobModel(player, limbSwing, limbSwingAmount, partialTick);
+        skinModel.setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
-        // Render the complete 64x64 classic player skin over the armor models.
-        // A tiny scale offset avoids z-fighting with the vanilla player and armor meshes.
+        poseStack.pushPose();
+        // Slightly inflate the custom skin shell to cover the vanilla armor without z-fighting.
         poseStack.scale(1.012F, 1.012F, 1.012F);
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(SKIN));
-        getParentModel().renderToBuffer(
+        skinModel.renderToBuffer(
                 poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY,
                 1.0F, 1.0F, 1.0F, 1.0F
         );
-
         poseStack.popPose();
     }
 }

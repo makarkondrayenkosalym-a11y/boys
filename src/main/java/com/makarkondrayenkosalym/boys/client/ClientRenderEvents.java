@@ -1,6 +1,7 @@
 package com.makarkondrayenkosalym.boys.client;
 
 import com.makarkondrayenkosalym.boys.BoysMod;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -17,9 +18,9 @@ public final class ClientRenderEvents {
                 continue;
             }
 
-            // The skin layer is intentionally added after the vanilla armor layer:
-            // a complete costume becomes one coherent player skin instead of four mismatched pieces.
-            renderer.addLayer(new HomelanderSkinLayer(renderer));
+            // Bake a classic Steve-shaped model even for Alex players so the suit keeps one silhouette.
+            renderer.addLayer(new HomelanderSkinLayer(
+                    renderer, event.getEntityModels().bakeLayer(ModelLayers.PLAYER)));
             renderer.addLayer(new HomelanderCapeLayer(renderer));
         }
     }
