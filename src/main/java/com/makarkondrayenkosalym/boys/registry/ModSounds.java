@@ -11,6 +11,11 @@ public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, BoysMod.MOD_ID);
 
+    public static final RegistryObject<SoundEvent> SUIT_PIECE_EQUIP = SOUNDS.register(
+            "suit_piece_equip",
+            () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(BoysMod.MOD_ID, "suit_piece_equip"))
+    );
+
     public static final RegistryObject<SoundEvent> SUIT_EQUIP = SOUNDS.register(
             "suit_equip",
             () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(BoysMod.MOD_ID, "suit_equip"))
