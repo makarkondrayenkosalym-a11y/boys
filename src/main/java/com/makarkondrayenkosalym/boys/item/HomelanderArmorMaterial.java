@@ -28,43 +28,18 @@ public enum HomelanderArmorMaterial implements ArmorMaterial {
         DEFENSE.put(ArmorItem.Type.BOOTS, 3);
     }
 
-    @Override
-    public int getDurabilityForType(ArmorItem.Type type) {
-        return DURABILITY.getOrDefault(type, 20);
-    }
+    @Override public int getDurabilityForType(ArmorItem.Type type) { return DURABILITY.getOrDefault(type, 20); }
+    @Override public int getDefenseForType(ArmorItem.Type type) { return DEFENSE.getOrDefault(type, 0); }
+    @Override public int getEnchantmentValue() { return 18; }
 
-    @Override
-    public int getDefenseForType(ArmorItem.Type type) {
-        return DEFENSE.getOrDefault(type, 0);
-    }
-
-    @Override
-    public int getEnchantmentValue() {
-        return 18;
-    }
-
+    /** Replaces vanilla metal clanks with the mod's own short servo/energy-lock sound. */
     @Override
     public SoundEvent getEquipSound() {
         return ModSounds.SUIT_PIECE_EQUIP.get();
     }
 
-    @Override
-    public Ingredient getRepairIngredient() {
-        return Ingredient.of(Items.NETHERITE_INGOT);
-    }
-
-    @Override
-    public String getName() {
-        return BoysMod.MOD_ID + ":homelander";
-    }
-
-    @Override
-    public float getToughness() {
-        return 3.0F;
-    }
-
-    @Override
-    public float getKnockbackResistance() {
-        return 0.20F;
-    }
+    @Override public Ingredient getRepairIngredient() { return Ingredient.of(Items.NETHERITE_INGOT); }
+    @Override public String getName() { return BoysMod.MOD_ID + ":homelander"; }
+    @Override public float getToughness() { return 3.0F; }
+    @Override public float getKnockbackResistance() { return 0.20F; }
 }

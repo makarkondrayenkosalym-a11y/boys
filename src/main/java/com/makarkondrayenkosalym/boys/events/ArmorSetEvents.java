@@ -18,32 +18,23 @@ public final class ArmorSetEvents {
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         Player player = event.player;
-        if (event.phase != TickEvent.Phase.END || player.level().isClientSide) {
-            return;
-        }
+        if (event.phase != TickEvent.Phase.END || player.level().isClientSide) return;
 
-        boolean wearingFullSet =
+        boolean fullSet =
                 player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.HOMELANDER_HELMET.get())
                 && player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.HOMELANDER_CHESTPLATE.get())
                 && player.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.HOMELANDER_LEGGINGS.get())
                 && player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HOMELANDER_BOOTS.get());
 
-        CompoundTag persistentData = player.getPersistentData();
-        boolean wasWearingFullSet = persistentData.getBoolean(SET_FLAG);
-
-        if (wearingFullSet && !wasWearingFullSet) {
-            float pitch = 0.96F + player.getRandom().nextFloat() * 0.08F;
+        CompoundTag data = player.getPersistentData();
+        boolean wasFullSet = data.getBoolean(SET_FLAG);
+        if (fullSet && !wasFullSet) {
             player.level().playSound(
-                    null,
-                    player.blockPosition(),
-                    ModSounds.SUIT_EQUIP.get(),
-                    SoundSource.PLAYERS,
-                    0.85F,
-                    pitch
+                    null, player.blockPosition(), ModSounds.SUIT_FULL_REVEAL.get(),
+                    SoundSource.PLAYERS, 1.0F, 0.78F
             );
         }
-
-        persistentData.putBoolean(SET_FLAG, wearingFullSet);
+        data.putBoolean(SET_FLAG, fullSet);
     }
 
     private ArmorSetEvents() {

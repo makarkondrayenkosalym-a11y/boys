@@ -12,8 +12,7 @@ public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BoysMod.MOD_ID);
 
-    public static final RegistryObject<CreativeModeTab> THE_BOYS = TABS.register(
-            "the_boys",
+    public static final RegistryObject<CreativeModeTab> THE_BOYS = TABS.register("the_boys",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.boys.the_boys"))
                     .icon(() -> new ItemStack(ModItems.HOMELANDER_CHESTPLATE.get()))
@@ -23,8 +22,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.HOMELANDER_LEGGINGS.get());
                         output.accept(ModItems.HOMELANDER_BOOTS.get());
                     })
-                    .build()
-    );
+                    .build());
 
     private ModCreativeTabs() {
     }
