@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   build:
+    if: ${{ hashFiles('build.gradle') != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
