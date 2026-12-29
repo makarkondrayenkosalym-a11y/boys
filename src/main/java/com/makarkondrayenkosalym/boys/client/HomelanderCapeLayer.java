@@ -13,50 +13,35 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
 
 public final class HomelanderCapeLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation("boys", "textures/models/armor/homelander_cape.png");
-
     private final ModelPart cape;
 
     public HomelanderCapeLayer(
             RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent,
-            ModelPart capeRoot
+            ModelPart root
     ) {
         super(parent);
-        this.cape = capeRoot.getChild("cape");
+        this.cape = root.getChild("cape");
     }
 
     @Override
-    public void render(
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            int packedLight,
-            AbstractClientPlayer player,
-            float limbSwing,
-            float limbSwingAmount,
-            float partialTick,
-            float ageInTicks,
-            float netHeadYaw,
-            float headPitch
-    ) {
-        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (!chest.is(ModItems.HOMELANDER_CHESTPLATE.get()) || player.isInvisible()) {
-            return;
-        }
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
+                       AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
+                       float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+        if (!player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.HOMELANDER_CHESTPLATE.get())
+                || player.isInvisible()) return;
 
-        double horizontalSpeed = Math.sqrt(
-                player.getDeltaMovement().x * player.getDeltaMovement().x
-                + player.getDeltaMovement().z * player.getDeltaMovement().z
-        );
-        float movementLift = (float) Math.min(0.52D, horizontalSpeed * 4.0D);
-        float sprintLift = player.isSprinting() ? 0.14F : 0.0F;
+        double dx = player.getDeltaMovement().x;
+        double dz = player.getDeltaMovement().z;
+        float speed = (float) Math.min(1.0D, Math.sqrt(dx * dx + dz * dz) * 5.0D);
+        float wind = (float) Math.sin(ageInTicks * 0.12F) * 0.035F;
 
-        cape.xRot = 0.08F + movementLift + sprintLift;
-        cape.yRot = 0.0F;
-        cape.zRot = (float) Math.sin(ageInTicks * 0.075F) * (0.025F + movementLift * 0.04F);
+        cape.xRot = 0.08F + speed * 0.48F + (player.isSprinting() ? 0.12F : 0.0F);
+        cape.yRot = (float) Math.sin(ageInTicks * 0.045F) * speed * 0.08F;
+        cape.zRot = wind;
 
         poseStack.pushPose();
         getParentModel().body.translateAndRotate(poseStack);

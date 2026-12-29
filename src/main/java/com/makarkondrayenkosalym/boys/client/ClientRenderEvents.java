@@ -19,16 +19,11 @@ public final class ClientRenderEvents {
     public static void addPlayerLayers(EntityRenderersEvent.AddLayers event) {
         for (String skin : event.getSkins()) {
             PlayerRenderer renderer = event.getSkin(skin);
-            if (renderer != null) {
-                renderer.addLayer(new HomelanderCapeLayer(
-                        renderer,
-                        event.getEntityModels().bakeLayer(HomelanderCapeModel.LAYER_LOCATION)
-                ));
-                renderer.addLayer(new HomelanderHairLayer(
-                        renderer,
-                        event.getEntityModels().bakeLayer(HomelanderHairModel.LAYER_LOCATION)
-                ));
-            }
+            if (renderer == null) continue;
+            renderer.addLayer(new HomelanderCapeLayer(
+                    renderer, event.getEntityModels().bakeLayer(HomelanderCapeModel.LAYER_LOCATION)));
+            renderer.addLayer(new HomelanderHeadLayer(
+                    renderer, event.getEntityModels().bakeLayer(HomelanderHairModel.LAYER_LOCATION)));
         }
     }
 
