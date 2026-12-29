@@ -14,9 +14,13 @@ import net.minecraft.world.entity.EquipmentSlot;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
+/** A flowing, flared cloth cape for the complete Homelander armor set. */
 public final class HomelanderCapeLayer extends RenderLayer<AbstractClientPlayer, net.minecraft.client.model.PlayerModel<AbstractClientPlayer>> {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation("boys", "textures/entity/homelander_cape.png");
+
+    private static final int VERTICAL_SEGMENTS = 8;
+    private static final int HORIZONTAL_SEGMENTS = 4;
 
     public HomelanderCapeLayer(
             RenderLayerParent<AbstractClientPlayer, net.minecraft.client.model.PlayerModel<AbstractClientPlayer>> parent
@@ -31,8 +35,9 @@ public final class HomelanderCapeLayer extends RenderLayer<AbstractClientPlayer,
                 && player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.HOMELANDER_BOOTS.get());
     }
 
-    private static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z,
-                               float u, float v, int light, float normalZ) {
+    private static void vertex(VertexConsumer out, PoseStack.Pose pose,
+                               float x, float y, float z, float u, float v,
+                               int light, float normalZ) {
         Matrix4f matrix = pose.pose();
         Matrix3f normal = pose.normal();
         out.vertex(matrix, x, y, z)
@@ -42,6 +47,19 @@ public final class HomelanderCapeLayer extends RenderLayer<AbstractClientPlayer,
                 .uv2(light)
                 .normal(normal, 0.0F, 0.0F, normalZ)
                 .endVertex();
+    }
+
+    private static float capeWidth(float t) {
+        // Broadens toward the hem so the cape has a natural, slightly flared silhouette.
+        return 4.8F + 1.15F * t;
+    }
+
+    private static float capeDepth(float t, float s, float phase, float flap) {
+        float centerBillow = (float) Math.sin(phase + t * 3.6F) * 0.24F * t;
+        float edgeCurl = (float) Math.sin(phase * 0.8F + t * 4.4F + s * 3.0F)
+                * 0.14F * Math.abs(s - 0.5F) * t;
+        float fabricWave = (float) Math.sin(s * 12.0F + phase + t * 2.2F) * 0.045F * t;
+        return 2.08F + flap * t + centerBillow + edgeCurl + fabricWave;
     }
 
     @Override
@@ -55,29 +73,41 @@ public final class HomelanderCapeLayer extends RenderLayer<AbstractClientPlayer,
         double dx = player.getDeltaMovement().x;
         double dz = player.getDeltaMovement().z;
         float speed = (float) Math.min(1.0D, Math.sqrt(dx * dx + dz * dz) * 5.0D);
-        float phase = ageInTicks * 0.11F;
-        float flap = speed * 1.55F + (player.isSprinting() ? 0.40F : 0.08F);
+        float phase = ageInTicks * 0.095F;
+        float flap = speed * 1.35F + (player.isSprinting() ? 0.48F : 0.10F);
 
         poseStack.pushPose();
         getParentModel().body.translateAndRotate(poseStack);
         VertexConsumer out = buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        PoseStack.Pose pose = poseStack.last();
 
-        // Four connected fabric panels create a lightly curved cape rather than a rigid cube.
-        for (int section = 0; section < 4; section++) {
-            float y0 = section * 4.0F;
-            float y1 = y0 + 4.0F;
-            float t0 = section / 4.0F;
-            float t1 = (section + 1) / 4.0F;
-            float wave0 = (float) Math.sin(phase + section * 0.55F) * 0.10F * t0;
-            float wave1 = (float) Math.sin(phase + (section + 1) * 0.55F) * 0.10F * t1;
-            float z0 = 2.12F + flap * t0 + wave0;
-            float z1 = 2.12F + flap * t1 + wave1;
-            PoseStack.Pose pose = poseStack.last();
+        // A 4x8 grid gives the fabric visible curvature and lets the hem flutter independently.
+        for (int row = 0; row < VERTICAL_SEGMENTS; row++) {
+            float t0 = row / (float) VERTICAL_SEGMENTS;
+            float t1 = (row + 1) / (float) VERTICAL_SEGMENTS;
+            float y0 = t0 * 16.0F;
+            float y1 = t1 * 16.0F;
+            float width0 = capeWidth(t0);
+            float width1 = capeWidth(t1);
 
-            vertex(out, pose, -5.0F, y0, z0, 0.0F, t0, packedLight, 1.0F);
-            vertex(out, pose, -5.0F, y1, z1, 0.0F, t1, packedLight, 1.0F);
-            vertex(out, pose,  5.0F, y1, z1, 1.0F, t1, packedLight, 1.0F);
-            vertex(out, pose,  5.0F, y0, z0, 1.0F, t0, packedLight, 1.0F);
+            for (int column = 0; column < HORIZONTAL_SEGMENTS; column++) {
+                float u0 = column / (float) HORIZONTAL_SEGMENTS;
+                float u1 = (column + 1) / (float) HORIZONTAL_SEGMENTS;
+
+                float x00 = (u0 - 0.5F) * width0;
+                float x01 = (u0 - 0.5F) * width1;
+                float x10 = (u1 - 0.5F) * width1;
+                float x11 = (u1 - 0.5F) * width0;
+                float z00 = capeDepth(t0, u0, phase, flap);
+                float z01 = capeDepth(t1, u0, phase, flap);
+                float z10 = capeDepth(t1, u1, phase, flap);
+                float z11 = capeDepth(t0, u1, phase, flap);
+
+                vertex(out, pose, x00, y0, z00, u0, t0, packedLight, 1.0F);
+                vertex(out, pose, x01, y1, z01, u0, t1, packedLight, 1.0F);
+                vertex(out, pose, x10, y1, z10, u1, t1, packedLight, 1.0F);
+                vertex(out, pose, x11, y0, z11, u1, t0, packedLight, 1.0F);
+            }
         }
 
         poseStack.popPose();
