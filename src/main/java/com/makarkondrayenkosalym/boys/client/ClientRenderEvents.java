@@ -12,6 +12,7 @@ public final class ClientRenderEvents {
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(HomelanderCapeModel.LAYER_LOCATION, HomelanderCapeModel::createLayer);
+        event.registerLayerDefinition(HomelanderHairModel.LAYER_LOCATION, HomelanderHairModel::createLayer);
     }
 
     @SubscribeEvent
@@ -22,6 +23,10 @@ public final class ClientRenderEvents {
                 renderer.addLayer(new HomelanderCapeLayer(
                         renderer,
                         event.getEntityModels().bakeLayer(HomelanderCapeModel.LAYER_LOCATION)
+                ));
+                renderer.addLayer(new HomelanderHairLayer(
+                        renderer,
+                        event.getEntityModels().bakeLayer(HomelanderHairModel.LAYER_LOCATION)
                 ));
             }
         }
