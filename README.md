@@ -1,16 +1,27 @@
 # The Boys: Superhuman Mod
 
-Minecraft Forge mod for 1.20.1 (Forge 47.2.0, Java 17).
+**Version:** 0.1.0  
+**Minecraft:** 1.20.1  
+**Forge:** 47.2.0  
+**Java:** 17
 
-The project starts with a wearable Homelander-inspired suit. The first implementation focuses on a complete armor set, a separate animated-style cape layer, custom pixel textures, and original sound effects. Gameplay powers and additional characters are planned for later versions.
+The first playable content is a complete Homelander-inspired armor set.
 
-## Build
-Use Java 17 and Gradle 8.1.1 or newer:
+## First implementation
+- Four wearable armor pieces with custom inventory icons and original pixel textures.
+- Gold trim, deep-blue suit panels, red gloves and boots, and a separate cape that sways with player movement.
+- A full-set equip sound that plays once when the complete suit is put on.
+- English and Russian item names.
+- GitHub Actions build that uploads the compiled JAR as an artifact.
+
+## Build locally
+Install Java 17 and Gradle 8.8, then run:
+
 ```bash
-gradle build
+gradle --no-daemon build
 ```
 
-The distributable JAR is written to `build/libs/`.
+The compiled mod will be in `build/libs/`.
 
-## Asset note
-The suit texture is original pixel art. Public Minecraft skins and costume photography were used only as visual references; third-party skin pixels and show audio are not redistributed.
+## Next development
+The next pass can add Homelander abilities (flight, heat vision and super strength), more accurate character animation, and other characters from the universe.
