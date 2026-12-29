@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: ${{ hashFiles('build.gradle') != '' }}
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
