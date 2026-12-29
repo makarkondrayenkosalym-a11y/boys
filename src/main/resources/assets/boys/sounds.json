@@ -1,9 +1,17 @@
 {
+  "suit_piece_equip": {
+    "sounds": [
+      {
+        "name": "boys:suit_piece_equip",
+        "volume": 0.9
+      }
+    ]
+  },
   "suit_equip": {
     "sounds": [
       {
         "name": "boys:suit_equip",
-        "volume": 0.85
+        "volume": 1.0
       }
     ]
   }
