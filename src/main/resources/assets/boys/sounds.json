@@ -1,0 +1,10 @@
+{
+  "suit_equip": {
+    "sounds": [
+      {
+        "name": "boys:suit_equip",
+        "volume": 0.85
+      }
+    ]
+  }
+}
